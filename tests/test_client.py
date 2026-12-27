@@ -23,6 +23,14 @@ class StopSignalTests(unittest.TestCase):
         with StopSignal(name) as fresh:
             self.assertFalse(fresh.is_set())
 
+    def test_sender_close_preserves_pending_stop(self):
+        name = f"exit-{mono():.6f}"
+        with StopSignal(name) as receiver:
+            with StopSignal(name) as sender:
+                sender.set()
+            self.assertTrue(receiver.is_set())
+            receiver.reset()
+
     def test_invalid_name(self):
         with self.assertRaises(ValueError):
             StopSignal("has space")

@@ -27,6 +27,7 @@ from pathlib import Path
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from client.stop_signal import StopSignal  # noqa: E402
 from client.clock import mono  # noqa: E402
 from client.lease import renew_file  # noqa: E402
 from tools.stats import fmt, summarize  # noqa: E402
@@ -58,6 +59,7 @@ def run_trial(index: int, scenario: str, args: argparse.Namespace) -> dict:
     worker_ready, monitor_ready = workdir / "worker.ready", workdir / "monitor.ready"
     worker_out, monitor_out = workdir / "worker.json", workdir / "monitor.json"
     manual_file = workdir / "manual.stop"
+    owner = StopSignal(signal_name)
     worker = monitor = None
     try:
         renew_file(lease_file, lease_id, args.lease_s)
@@ -162,6 +164,8 @@ def run_trial(index: int, scenario: str, args: argparse.Namespace) -> dict:
                     proc.wait(timeout=5)
                 except subprocess.TimeoutExpired:
                     pass
+        owner.reset()
+        owner.close()
         shutil.rmtree(workdir, ignore_errors=True)
 
 

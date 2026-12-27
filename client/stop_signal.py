@@ -71,8 +71,7 @@ class StopSignal:
         if self._handle is not None:
             _kernel32.CloseHandle(self._handle)
             self._handle = None
-        elif self._path is not None:
-            self._path.unlink(missing_ok=True)
+        # Closing a sender must not clear a pending stop. The trial owner resets it.
 
     def __enter__(self) -> "StopSignal":
         return self
