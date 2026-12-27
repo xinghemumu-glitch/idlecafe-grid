@@ -26,6 +26,8 @@ The result is a capacity screen, not a benchmark. It does not probe devices or d
 
 ## Participate
 
+[Join the first design review](https://github.com/xinghemumu-glitch/idlecafe-grid/discussions/11) · [Share a seat transfer scenario](https://github.com/xinghemumu-glitch/idlecafe-grid/issues/1) · [Review the capacity estimates](https://github.com/xinghemumu-glitch/idlecafe-grid/issues/2)
+
 [Propose a design](https://github.com/xinghemumu-glitch/idlecafe-grid/issues/new?template=proposal.yml), [report an experiment](https://github.com/xinghemumu-glitch/idlecafe-grid/issues/new?template=experiment.yml), or [join a discussion](https://github.com/xinghemumu-glitch/idlecafe-grid/discussions). English and Chinese contributions are welcome. Use anonymous configurations and synthetic data only. Never post customer data, site identifiers or credentials. [Report security concerns privately](SECURITY.md).
 
 Original code and documentation are licensed under [Apache-2.0](LICENSE). Third-party models, drivers and café software retain their own terms.

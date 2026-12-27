@@ -10,6 +10,10 @@
 
 本项目研究如何利用网吧现有服务器和闲置显卡运行固定版本的 **DeepSeek-V4.1-Flash-1214**。第一步是在普通千兆局域网里测清楚模型能否装下、请求需要等多久、少一台机器会怎样。
 
+**首轮征求意见**　[38 号机突然有人上机，应该怎样退让？](https://github.com/xinghemumu-glitch/idlecafe-grid/discussions/11)
+
+没写过代码也可以参与。可以[补充一次匿名换机流程](https://github.com/xinghemumu-glitch/idlecafe-grid/issues/1)，也可以[独立复核模型容量](https://github.com/xinghemumu-glitch/idlecafe-grid/issues/2)。只需描述现场限制，无需上传后台截图或安装程序。
+
 ## 先从这里开始
 
 | 你想了解什么 | 从哪里开始 |

@@ -68,6 +68,16 @@
 
 **依赖关系。** M0 可同步收集适配资料与搭建平台模拟器。M1 的本地退让是带负载现场测试的前提。M2 允许先用少量设备测单层通信，但这种结果不能替代完整推理。M4 结束后还需独立决定是否提供面向公众的服务。
 
+### 首轮开放任务
+
+| 实验阶段 | 可以认领的具体任务 |
+|---|---|
+| M0 | [匿名换机流程 #1](https://github.com/xinghemumu-glitch/idlecafe-grid/issues/1) · [核对模型容量 #2](https://github.com/xinghemumu-glitch/idlecafe-grid/issues/2) · [无盘并发基线 #3](https://github.com/xinghemumu-glitch/idlecafe-grid/issues/3) |
+| M1 | [机位状态回放 #4](https://github.com/xinghemumu-glitch/idlecafe-grid/issues/4) · [GPU 资源归还 #5](https://github.com/xinghemumu-glitch/idlecafe-grid/issues/5) |
+| M2 | [分层和专家通信对照 #6](https://github.com/xinghemumu-glitch/idlecafe-grid/issues/6) · [完整实例验证 #7](https://github.com/xinghemumu-glitch/idlecafe-grid/issues/7) |
+| M3 | [突然上机与过期回包 #8](https://github.com/xinghemumu-glitch/idlecafe-grid/issues/8) |
+| M4 | [跨店请求与对账 #9](https://github.com/xinghemumu-glitch/idlecafe-grid/issues/9) · [隔离试点评审 #10](https://github.com/xinghemumu-glitch/idlecafe-grid/issues/10) |
+
 ## 6. 首轮需要的资源
 
 - **最小联调。** 两台明确授权的 Windows 测试机、一台门店控制主机、可配置千兆接入和独立测试网络。仅验证状态机、资源退让和按层计时。
