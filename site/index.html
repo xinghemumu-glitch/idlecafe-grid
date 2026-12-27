@@ -28,7 +28,7 @@
 </svg></section>
 <section class="block row" id="demo"><div><small>01 / 调度演示</small><h2>38 号机有人上机了</h2><p>模拟一家 60 台电脑的网吧。点击上机，观察本机退出计算池。剩余机位能否继续推理，需要重新检查分片和显存。</p><button id="switcher">模拟 38 号机上机 →</button></div>
 <div class="panel"><small>门店模拟　·　非实时数据</small><div class="seats" id="seats" aria-hidden="true"></div><p id="status" aria-live="polite"></p></div></section>
-<section class="block" id="plan"><small>02 / 研发路线</small><h2>从一家店开始验证</h2><p>已完成单节点调度模拟、模型容量筛查与收益测算工具。真实显卡退让和多机推理尚待验证，暂未开放商用服务。</p>
+<section class="block" id="plan"><small>02 / 研发路线</small><h2>从一家店开始验证</h2><p>已完成 CPU 退让实验、机位事件回放、双店调度模拟与收益测算工具。真实显卡退让和多机推理尚待验证，暂未开放商用服务。</p>
 <div class="cards"><article><small>01　当前阶段</small><h3>摸清门店资源</h3><p>在 Windows 10 / 11 无盘环境核对显存预算、千兆网络和上机退让时间。</p><a href="https://github.com/xinghemumu-glitch/idlecafe-grid/blob/main/docs/review.md">技术复核与原型 ↗</a></article>
 <article><small>02　单店验证</small><h3>跑通一次完整推理</h3><p>固定 DeepSeek-V4.1-Flash-1214，对比分层与专家通信，测量首个 Token 的等待时间。</p><a href="https://github.com/xinghemumu-glitch/idlecafe-grid/blob/main/docs/experiments.md">实验协议 ↗</a></article>
 <article><small>03　跨店试点</small><h3>验证调度与计量</h3><p>计划在两家授权门店间分配完整请求，演练掉线恢复，检查失败重试是否重复计量。</p><a href="https://github.com/xinghemumu-glitch/idlecafe-grid/milestones">全部里程碑 ↗</a></article></div></section>

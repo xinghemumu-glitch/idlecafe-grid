@@ -1,0 +1,26 @@
+{"ts_ms": 1798470000000, "mono_ms": 0, "seat_id": "seat-07", "type": "authorize", "boot_id": "bA", "granted": true}
+{"ts_ms": 1798470000000, "mono_ms": 0, "seat_id": "seat-12", "type": "authorize", "boot_id": "bB", "granted": true}
+{"ts_ms": 1798470000005, "mono_ms": 5, "seat_id": "seat-07", "type": "session", "boot_id": "bA", "sequence": 1, "state": "IDLE", "source": "billing-sim"}
+{"ts_ms": 1798470000006, "mono_ms": 6, "seat_id": "seat-12", "type": "session", "boot_id": "bB", "sequence": 1, "state": "IDLE", "source": "billing-sim"}
+{"ts_ms": 1798470000010, "mono_ms": 10, "seat_id": "seat-07", "type": "lease", "boot_id": "bA", "lease_ms": 6000}
+{"ts_ms": 1798470000011, "mono_ms": 11, "seat_id": "seat-12", "type": "lease", "boot_id": "bB", "lease_ms": 6000}
+{"ts_ms": 1798470000015, "mono_ms": 15, "seat_id": "seat-07", "type": "probe", "boot_id": "bA", "ok": true}
+{"ts_ms": 1798470000016, "mono_ms": 16, "seat_id": "seat-12", "type": "probe", "boot_id": "bB", "ok": true}
+{"ts_ms": 1798470000020, "mono_ms": 20, "seat_id": "seat-07", "type": "work", "boot_id": "bA", "action": "assign"}
+{"ts_ms": 1798470005000, "mono_ms": 5000, "seat_id": "seat-12", "type": "session", "boot_id": "bB", "sequence": 2, "state": "RESERVED", "source": "billing-sim"}
+{"ts_ms": 1798470005100, "mono_ms": 5100, "seat_id": "seat-07", "type": "session", "boot_id": "bA", "sequence": 2, "state": "LOCKED", "source": "billing-sim"}
+{"ts_ms": 1798470005200, "mono_ms": 5200, "seat_id": "seat-07", "type": "work", "boot_id": "bA", "action": "assign"}
+{"ts_ms": 1798470005300, "mono_ms": 5300, "seat_id": "seat-12", "type": "work", "boot_id": "bB", "action": "assign"}
+{"ts_ms": 1798470006000, "mono_ms": 6000, "seat_id": "seat-07", "type": "released", "boot_id": "bA", "ok": true}
+{"ts_ms": 1798470006100, "mono_ms": 6100, "seat_id": "seat-12", "type": "released", "boot_id": "bB", "ok": true}
+{"ts_ms": 1798470007000, "mono_ms": 7000, "seat_id": "seat-07", "type": "session", "boot_id": "bA", "sequence": 3, "state": "CHECKOUT", "source": "billing-sim"}
+{"ts_ms": 1798470008000, "mono_ms": 8000, "seat_id": "seat-07", "type": "session", "boot_id": "bA", "sequence": 4, "state": "IDLE", "source": "billing-sim"}
+{"ts_ms": 1798470008100, "mono_ms": 8100, "seat_id": "seat-07", "type": "recheck", "boot_id": "bA"}
+{"ts_ms": 1798470009000, "mono_ms": 9000, "seat_id": "seat-12", "type": "session", "boot_id": "bB", "sequence": 3, "state": "OCCUPIED", "source": "billing-sim"}
+{"ts_ms": 1798470120000, "mono_ms": 120000, "seat_id": "seat-12", "type": "session", "boot_id": "bB", "sequence": 4, "state": "CHECKOUT", "source": "billing-sim"}
+{"ts_ms": 1798470121000, "mono_ms": 121000, "seat_id": "seat-12", "type": "session", "boot_id": "bB", "sequence": 5, "state": "IDLE", "source": "billing-sim"}
+{"ts_ms": 1798470122000, "mono_ms": 122000, "seat_id": "seat-12", "type": "recheck", "boot_id": "bB"}
+{"ts_ms": 1798470123000, "mono_ms": 123000, "seat_id": "seat-07", "type": "lease", "boot_id": "bA", "lease_ms": 6000}
+{"ts_ms": 1798470123010, "mono_ms": 123010, "seat_id": "seat-07", "type": "probe", "boot_id": "bA", "ok": true}
+{"ts_ms": 1798470123020, "mono_ms": 123020, "seat_id": "seat-12", "type": "lease", "boot_id": "bB", "lease_ms": 6000}
+{"ts_ms": 1798470123030, "mono_ms": 123030, "seat_id": "seat-12", "type": "probe", "boot_id": "bB", "ok": true}

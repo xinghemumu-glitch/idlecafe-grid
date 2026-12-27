@@ -43,6 +43,19 @@ flowchart TB
 - **让结果可核对。** 明确区分文件大小、实际显存、冷启动、首个 Token 延迟、有效吞吐和恢复时间。原始权重与不同量化版本分别报告。
 - **不承诺无感或收益。** 未通过游戏兼容、安全和授权检查前，不用于营业环境或真实客户数据。
 
+## v0.3 · 离线验证工具集
+
+[工具与验证边界](docs/toolkit.md) · [架构反例评审](docs/architecture-review.md) · [匿名访谈指南](docs/interview-guide.md) · [试点准入 RFC](docs/rfcs/0001-pilot-admission-data-isolation-and-stop-conditions.md)
+
+| 研究问题 | 工具选择 |
+|---|---|
+| 一组卡放得下吗？ | [逐层放置和多机退出](tools/README.md)；[单阶段大小反例](tools/validation.md)。文件分片不一定是运行时切分单位。 |
+| 上机时会发生什么？ | [CPU 合成退让](client/trial.py)验证进程与租约；[事件回放](tools/replay.py)读 JSONL；[内置反例](tools/seat_state.py)检查状态转移。 |
+| 两家店怎样分流和对账？ | [场景模拟](tools/sim.py)比较策略；[协议模拟](tools/protocol_sim.py)检查重试和账本。 |
+| 如何分析实验？ | [任务生成与 E3/E4 报告](docs/toolkit.md)及[帧时间、分位数和记录检查](tools/validation.md)。 |
+
+以上是独立的离线工具。合成 CPU 缓冲释放不证明 GPU 显存已归还，模拟时延不代表实际门店性能。
+
 ## 原型与招商展示
 
 [首轮技术及收益复核](docs/review.md) · [调度模拟器](scheduler.py) · [收益测算](economics.py) · [官网源码](site/index.html)

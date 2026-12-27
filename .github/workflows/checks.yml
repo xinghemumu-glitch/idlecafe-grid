@@ -13,6 +13,23 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-      - run: python -m unittest discover -s tests -v
-      - run: python tools/check_docs.py
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Documentation structure and relative links
+        run: python tools/check_docs.py
+      - name: Capacity screen and synthetic counterexamples
+        run: python tools/stage_check.py --pool 40x6 20x14 --placement --counterexample
+      - name: Seat state machine scenarios
+        run: python tools/seat_state.py --check
+      - name: Preemption and dual-site ledger scenarios
+        run: python tools/protocol_sim.py --check
+      - name: Experiment statistics demo
+        run: python tools/analyze_results.py --demo
       - run: python tools/capacity.py --pool 40x6 20x14
+      - run: python tools/capacity.py --pool 40x6 20x14 --layers 40
+      - run: python tools/replay.py examples/replay/seat38-overnight.jsonl --expect seat-38=ELIGIBLE
+      - run: python tools/replay.py examples/replay/switch-a-to-b.jsonl --expect seat-07=READY --expect seat-12=READY
+      - run: python tools/sim.py --scenario examples/sim/two_store.json --policy compare
+      - run: python tools/e4_report.py --input examples/bench/e4_sample_records.jsonl
+      - run: python tools/e3_report.py --input examples/bench/e3_stage_trace_sample.jsonl
+      - run: python tools/make_tasks.py --out /tmp/e3-tasks.jsonl --count 100

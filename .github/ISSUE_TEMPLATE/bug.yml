@@ -3,6 +3,20 @@ description: 报告估算工具、文档或兼容性问题。漏洞请走私密�
 title: "[问题] "
 labels: ["bug"]
 body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: 涉及组件 / Component
+      options:
+        - tools/capacity.py
+        - tools/seat_state.py
+        - tools/protocol_sim.py
+        - tools/analyze_results.py
+        - tools/check_docs.py
+        - 文档与链接
+        - 其他
+    validations:
+      required: true
   - type: textarea
     id: issue
     attributes:

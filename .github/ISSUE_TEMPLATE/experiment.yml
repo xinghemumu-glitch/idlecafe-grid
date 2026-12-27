@@ -13,20 +13,41 @@ body:
         - 授权的门店隔离环境
     validations:
       required: true
+  - type: dropdown
+    id: protocol
+    attributes:
+      label: 实验编号 / Protocol
+      options:
+        - E0 · 基线与容量
+        - E1 · 本地退让
+        - E2 · 网吧业务体验
+        - E3 · 正确性与通信
+        - E4 · 完整实例性能
+        - E5 · 抢占、断线与恢复
+        - E6 · 双店模拟与现场
+    validations:
+      required: true
   - type: textarea
     id: method
     attributes:
       label: 假设、配置和复现步骤 / Method
-      description: 标注协议编号、模型提交、精度、GPU、网络、对照和样本量。不要附原始日志。
+      description: 标注协议编号、预先登记的阈值、停止条件、模型提交、精度、GPU、网络、A/B/C 对照和样本量。不要附原始日志。
     validations:
       required: true
   - type: textarea
     id: result
     attributes:
       label: 结果与限制 / Findings
-      description: 提供单位、延迟、失败次数、恢复情况和无法判断的部分。
+      description: 提供结论（通过 / 不通过 / 无法判断）、单位、分位数算法、失败次数、恢复情况、反例与无法判断的部分。负面结果与无法加载同样欢迎。
     validations:
       required: true
+  - type: checkboxes
+    id: classification
+    attributes:
+      label: 结果分类 / Classification
+      options:
+        - label: 结果来自离线估算或模拟，已明确标注为「模拟」，不替代实测。
+        - label: 失败样本、超时、取消与重试已单独统计，未静默删除。
   - type: checkboxes
     id: consent
     attributes:

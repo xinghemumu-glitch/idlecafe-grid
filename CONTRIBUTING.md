@@ -21,16 +21,21 @@
 
 ## 本地检查
 
-在仓库根目录，Python 3.10+ 即可。当前检查覆盖估算工具、收益模型、调度模拟与文档基本结构，不需要显卡。
+在仓库根目录，Python 3.10+ 即可。全部检查均为离线标准库实现，不需要显卡、门店或外部依赖。
 
 ```powershell
 python -m unittest discover -s tests -v
-python tools/capacity.py --pool 40x6 20x14
 python tools/check_docs.py
+python tools/stage_check.py --pool 40x6 20x14 --placement --counterexample
+python tools/seat_state.py --check
+python tools/protocol_sim.py --check
+python tools/analyze_results.py --demo
+python tools/replay.py examples/replay/seat38-overnight.jsonl --expect seat-38=ELIGIBLE
+python tools/sim.py --scenario examples/sim/two_store.json --policy compare
 git diff --check
 ```
 
-实验报告请用[模板](docs/result-template.md)，遵循[协议](docs/experiments.md)。公开合成样本、命令与聚合指标，不要提交原始日志、转储、真实地址、许可证密钥或凭证。新增依赖需说明来源、许可和必要性。
+工具说明、适用范围与局限见[离线工具与验证](tools/README.md)。新增工具应附合成场景与自动化测试，并明确区分「文件级下界筛查」「模拟」与「实测」。实验报告请用[模板](docs/result-template.md)，遵循[协议](docs/experiments.md)，可用 `python tools/analyze_results.py --check-record <文件>` 做结构与脱敏预检。公开合成样本、命令与聚合指标，不要提交原始日志、转储、真实地址、许可证密钥或凭证。新增依赖需说明来源、许可和必要性。
 
 ## 许可
 

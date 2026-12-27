@@ -1,10 +1,10 @@
 # 闲时网吧算力集群智能调配系统 · 项目计划书
 
-**IdleCafe Grid**　|　公开草案 v0.2　|　2026-12-28（北京时间）
+**IdleCafe Grid**　|　公开草案 v0.3　|　2026-12-28（北京时间）
 
 [项目首页](../README.md) · [里程碑与实际进度](https://github.com/xinghemumu-glitch/idlecafe-grid/milestones) · [提议修改](https://github.com/xinghemumu-glitch/idlecafe-grid/issues/new?template=proposal.yml)
 
-**原型进度**　[通信与收益复核、单节点调度回放](review.md)已完成。实验室与现场验收仍待进行。
+**原型进度**　[通信与收益复核、单节点调度回放](review.md)已完成。已补充[离线原型与报告工具](toolkit.md)及[架构反例评审](architecture-review.md)。GPU 实验室与现场验收仍待进行。
 
 ## 1. 立项判断
 

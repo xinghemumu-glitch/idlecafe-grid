@@ -6,6 +6,10 @@ What happens to an in-flight inference request when a customer takes seat 38? Id
 
 **Offline prototypes only. See the [scheduler](scheduler.py), [scenario calculator](economics.py) and [site](site/index.html).** The repository provides a plan, test protocols and an offline capacity estimator. There is no production worker, public API, or verified performance claim.
 
+## v0.3 offline toolkit
+
+[CPU-only yield trials, replay, routing and benchmark reports](docs/toolkit.md) · [Stage, protocol and measurement checks](tools/validation.md) · [Architecture review](docs/architecture-review.md). Synthetic examples do not establish GPU performance.
+
 ## Research scope
 
 - One site, 50–100 mixed NVIDIA desktops, 16 GiB RAM per seat, 1 Gbps access and 10 Gbps uplinks. Start on authorized, isolated test machines with synthetic inputs.

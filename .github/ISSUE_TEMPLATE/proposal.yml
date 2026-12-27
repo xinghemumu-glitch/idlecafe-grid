@@ -21,7 +21,16 @@ body:
     id: evidence
     attributes:
       label: 如何验证或推翻这个想法？ / Validation
-      description: 写明对照、失败条件、可能的顾客影响及如何恢复。
+      description: 写明对照、失败条件、可能的顾客影响、停止条件及如何恢复。
+    validations:
+      required: true
+  - type: textarea
+    id: rollback
+    attributes:
+      label: 如何回退？ / Rollback
+      description: 说明改动上线后如何撤销、恢复已知版本与通知门店，以及谁负责执行。
+    validations:
+      required: true
   - type: textarea
     id: participation
     attributes:
