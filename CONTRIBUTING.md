@@ -21,7 +21,7 @@
 
 ## 本地检查
 
-在仓库根目录，Python 3.10+ 即可。当前检查只覆盖估算工具和文档基本结构，不需要显卡。
+在仓库根目录，Python 3.10+ 即可。当前检查覆盖估算工具、收益模型、调度模拟与文档基本结构，不需要显卡。
 
 ```powershell
 python -m unittest discover -s tests -v

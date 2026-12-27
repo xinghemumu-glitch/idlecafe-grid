@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IdleCafe Grid · 闲时网吧算力集群智能调配系统</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#070e14;color:#f2f8fa;font:16px/1.8 Arial,"Microsoft Yahei",sans-serif;--m:#5affd2;--line:#23343e}a{color:inherit;text-decoration:none}a:hover{color:var(--m)}header,section,footer{width:min(88%,1260px);margin:auto}header,nav,footer,.row,.logo{display:flex;align-items:center;justify-content:space-between;gap:24px}header{height:86px;border-bottom:1px solid var(--line)}.logo{gap:11px;font:bold 22px Arial;letter-spacing:-.8px}.logo svg{width:36px}nav{gap:40px;color:#bdcbd5;font-size:14px}.btn,button{display:inline-flex;align-items:center;justify-content:center;padding:13px 23px;border-radius:7px;border:1px solid #435560;background:transparent;color:white;font:600 15px Arial,"Microsoft Yahei";cursor:pointer;gap:18px}.primary,button:hover,.btn:hover{background:var(--m);color:#061f1c;border-color:var(--m)}.primary:hover{background:white}header .btn{padding:10px 18px;font-size:14px;color:var(--m);border-color:#306c63}
+.hero{position:relative;isolation:isolate;padding:clamp(80px,8vw,135px) 0;display:flex;align-items:center}.art{position:absolute;width:61%;right:-5%;z-index:-1;overflow:visible;pointer-events:none}.tag,small{font:600 12px monospace;letter-spacing:2px;color:var(--m)}.tag{display:inline-flex;gap:12px;align-items:center}.tag:before{content:'';width:7px;height:7px;background:var(--m);border-radius:100%;box-shadow:0 0 12px var(--m)}h1{font-size:clamp(46px,5.1vw,78px);line-height:1.22;letter-spacing:-.04em;margin:28px 0 22px}em{font-style:normal;color:var(--m)}p{color:#a9bbc7;margin:14px 0 30px}.hero p{max-width:min(475px,43vw);font-size:17px}.actions{display:flex;gap:14px;flex-wrap:wrap}.block{border-top:1px solid var(--line);padding:66px 0}h2{font-size:clamp(30px,3vw,46px);line-height:1.3;margin:14px 0 18px}.row>*{width:48%}.panel{padding:28px;background:linear-gradient(125deg,#122730,#0c151e);border:1px solid #29404b;border-radius:14px}.seats{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;margin:22px 0}.seats i{background:#344653;border-radius:3px;aspect-ratio:1.45}.seats .on{background:#49d7b1}.seats .focus{outline:2px solid white;outline-offset:2px}.panel p{margin:0;font-size:14px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}article{padding:26px;border:1px solid var(--line);border-radius:10px;background:#0c171f;display:flex;flex-direction:column}article a{margin-top:auto;color:var(--m)}h3{font-size:23px;margin:10px 0 0}footer{border-top:1px solid var(--line);padding:30px 0;color:#9cadb9;font-size:13px}.pulse{animation:move 5s linear infinite}@keyframes move{to{stroke-dashoffset:-300}}@media(prefers-reduced-motion:reduce){.pulse{animation:none}}
+@media(max-width:850px){nav{display:none}.hero,.row{display:block}.hero{padding:60px 0 0}.hero p,.row>*{max-width:none;width:100%}.art{position:relative;width:100%;right:0;margin:-10px auto 0}.cards{grid-template-columns:1fr}.panel{margin-top:24px}.block{padding:44px 0}footer{flex-wrap:wrap;gap:6px}h1{font-size:clamp(38px,9vw,60px)}.btn{font-size:14px;padding:13px;gap:10px}.logo{font-size:19px}header{gap:5px;height:72px}header .btn{padding:9px 12px}.tag{letter-spacing:1px}}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:14px}.inputs label,details{font-size:14px;color:#b9ccd5}.inputs input{width:100%;display:block;font:18px Arial;background:#09141d;color:white;border:1px solid #365461;border-radius:6px;padding:10px;margin-top:5px}.inputs input:invalid{border-color:coral}.presets{display:flex;gap:8px;margin:18px 0}.presets button{padding:8px 16px}.presets [aria-pressed=true]{background:var(--m);color:#071415}output{display:block;font:600 clamp(28px,3vw,44px) Arial;margin:10px 0;color:var(--m)}.loss{color:#ffb396}#totals{min-height:320px}hr{border:none;border-top:1px solid var(--line);margin:24px 0}details{margin-top:22px}summary{cursor:pointer;color:var(--m)}#calc a{color:var(--m)}</style>
+<header><a class="logo" href="#"><svg viewBox="0 0 40 40" fill="none" stroke="#5affd2" stroke-width="4"><path d="M3 12 20 3l17 9-17 9zM3 20l17 9 17-9M3 28l17 9 17-9"/></svg>IdleCafe Grid</a><nav><a href="#demo">调度演示</a><a href="#plan">研发路线</a><a href="#calc">收益模拟</a><a href="https://github.com/xinghemumu-glitch/idlecafe-grid" target="_blank" rel="noopener">GitHub ↗</a></nav><a class="btn" href="#join">合作洽谈 ↗</a></header>
+<main>
+<section class="hero"><div><span class="tag">开放研究计划　/　首批合作伙伴招募中</span>
+<h1>让网吧闲时显卡<br><em>成为 AI 算力</em></h1>
+<p>把同一家网吧的闲置 GPU 连接起来，探索大模型分布式推理。顾客随时上机，计算任务优先让出资源。</p>
+<div class="actions"><a class="btn primary" href="#join">成为合作伙伴 <b>→</b></a><a class="btn" href="https://github.com/xinghemumu-glitch/idlecafe-grid/blob/main/docs/plan.md" target="_blank" rel="noopener">查看计划书 ↗</a></div></div>
+<svg class="art" viewBox="0 0 700 570" role="img" aria-label="周围的显卡节点通过发光线路连接到中央调度核心的概念图">
+<defs>
+<radialGradient id="halo"><stop stop-color="#087574" stop-opacity=".52"/><stop offset="1" stop-color="#072633" stop-opacity="0"/></radialGradient>
+<linearGradient id="face" x2="1" y2="1"><stop stop-color="#428388"/><stop offset=".52" stop-color="#0d343e"/><stop offset="1" stop-color="#145368"/></linearGradient>
+<linearGradient id="wall"><stop stop-color="#14343f"/><stop offset=".48" stop-color="#267178"/><stop offset=".51" stop-color="#10303b"/><stop offset="1" stop-color="#081922"/></linearGradient>
+<filter id="shine" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="6"/></filter>
+<g id="chip"><path d="M-100 0v18L0 72l100-54V0" fill="url(#wall)" stroke="#408992"/><path d="M-100 0 0-54 100 0 0 54Z" fill="url(#face)" stroke="#77e6df"/><path d="M-87 0 0-47 87 0 0 47Z" fill="#091e2a" stroke="#498f99"/><path d="M-91 14l23 12" stroke="#65ffd6" stroke-width="3" stroke-dasharray="4 3"/></g>
+</defs>
+<ellipse cx="350" cy="295" rx="350" ry="270" fill="url(#halo)"/>
+<g id="wires" transform="translate(350 304)"></g>
+<g transform="translate(350 285) scale(1.35)">
+<use href="#chip" y="30"/><use href="#chip" y="9"/><path d="M-99 1 0 55 99 1" stroke="#39ffcf" stroke-width="12" filter="url(#shine)" fill="none"/><path d="M-99 1 0 55 99 1" stroke="#70ffdc" stroke-width="5" fill="none"/><use href="#chip" y="-17"/>
+<g transform="translate(0 -18) scale(1 .54) rotate(45)"><rect x="-54" y="-54" width="108" height="108" rx="8" fill="#11474c" stroke="#51bdad"/><text text-anchor="middle" y="9" font-family="Arial" font-weight="bold" fill="#92ffdf" font-size="31">GPU</text></g></g>
+</svg></section>
+<section class="block row" id="demo"><div><small>01 / 调度演示</small><h2>38 号机有人上机了</h2><p>模拟一家 60 台电脑的网吧。点击上机，观察本机退出计算池。剩余机位能否继续推理，需要重新检查分片和显存。</p><button id="switcher">模拟 38 号机上机 →</button></div>
+<div class="panel"><small>门店模拟　·　非实时数据</small><div class="seats" id="seats" aria-hidden="true"></div><p id="status" aria-live="polite"></p></div></section>
+<section class="block" id="plan"><small>02 / 研发路线</small><h2>从一家店开始验证</h2><p>已完成单节点调度模拟、模型容量筛查与收益测算工具。真实显卡退让和多机推理尚待验证，暂未开放商用服务。</p>
+<div class="cards"><article><small>01　当前阶段</small><h3>摸清门店资源</h3><p>在 Windows 10 / 11 无盘环境核对显存预算、千兆网络和上机退让时间。</p><a href="https://github.com/xinghemumu-glitch/idlecafe-grid/blob/main/docs/review.md">技术复核与原型 ↗</a></article>
+<article><small>02　单店验证</small><h3>跑通一次完整推理</h3><p>固定 DeepSeek-V4.1-Flash-1214，对比分层与专家通信，测量首个 Token 的等待时间。</p><a href="https://github.com/xinghemumu-glitch/idlecafe-grid/blob/main/docs/experiments.md">实验协议 ↗</a></article>
+<article><small>03　跨店试点</small><h3>验证调度与计量</h3><p>计划在两家授权门店间分配完整请求，演练掉线恢复，检查失败重试是否重复计量。</p><a href="https://github.com/xinghemumu-glitch/idlecafe-grid/milestones">全部里程碑 ↗</a></article></div></section>
+<section class="block" id="calc">
+<small>03 / 单店收益模拟</small><h2>同一批显卡，两种经营假设</h2>
+<p>调整订单利用率和售价，比较按 GPU 小时出租与按输出 Token 计费的差别。两种结余不能相加。以下为假设测算，不代表门店实绩或收益承诺。</p>
+<div class="row"><div>
+<div class="presets"><button data-case="15,0.4">保守</button><button data-case="35,0.8">基准</button><button data-case="60,1.5">乐观</button></div>
+<div class="inputs">
+<label>参与机器（台）<input type="number" min="1" max="10000" step="1" value="60" required></label>
+<label>每天闲时（小时）<input type="number" min="0" max="24" step="any" value="8" required></label>
+<label>订单利用率（%）<input type="number" min="0" max="100" step="any" value="35" required></label>
+<label>元 / GPU 小时<input type="number" min="0" max="10000" step="any" value="0.8" required></label>
+<label>每组机器（台）<input type="number" min="1" max="10000" step="1" value="40" required></label>
+<label>整组 Token / 秒<input type="number" min="0" max="10000000" step="any" value="30" required></label>
+<label>元 / 百万输出 Token<input type="number" min="0" max="10000" step="any" value="4" required></label>
+<label>电价（元 / 度）<input type="number" min="0" max="100" step="any" value="0.85" required></label>
+</div></div><div class="panel" aria-live="polite" id="totals"></div></div>
+<details><summary>测算口径与固定成本</summary>按每月 30 天、平台抽成 15%、单机增量 180 W、散热系数 1.15、每 GPU 小时损耗 0.15 元计算。运维、带宽、准备金每月合计 2,500 元，另计 20,000 元改造分 36 个月摊销。预设只改变利用率与小时售价。Token 场景按完整组小时上限估算，未成组不增耗，未计输入收入、税费、获客与重试。实际可用时段可能不重合。<a href="https://github.com/xinghemumu-glitch/idlecafe-grid/blob/main/docs/review.md">查看公式与技术复核 ↗</a></details></section><section class="block" id="join"><small>04 / 招商与合作</small><h2>一起验证闲时算力的商业价值</h2><p>选择合作方向，前往 GitHub 发起公开交流。请只提交可公开的信息，不要填写私人联系方式或商业机密。</p>
+<div class="cards"><article><h3>网吧与连锁品牌</h3><p>提供匿名机型清单和隔离测试时段，共同评估现有设备的适配范围和营业影响。</p><a href="https://github.com/xinghemumu-glitch/idlecafe-grid/issues/1">参与门店调研 ↗</a></article>
+<article><h3>技术与渠道伙伴</h3><p>欢迎无盘厂商、网维服务商与推理团队，共建机位事件接口和多机通信基准。</p><a href="https://github.com/xinghemumu-glitch/idlecafe-grid/discussions/11">加入技术讨论 ↗</a></article>
+<article><h3>产业投资与孵化</h3><p>围绕样板店验证、设备支持与阶段性资金需求交流。当前未披露营收或投资回报预测。</p><a href="https://github.com/xinghemumu-glitch/idlecafe-grid/issues/new?title=产业合作意向&body=可公开的机构简介、合作方向和希望了解的里程碑（请勿提交私密资料）">发起合作意向 ↗</a></article></div></section>
+</main><footer>IdleCafe Grid · 闲时网吧算力集群智能调配系统<a href="https://github.com/xinghemumu-glitch/idlecafe-grid">GitHub · Apache 2.0 ↗</a></footer>
+<script>
+const wires=document.querySelector('#wires')
+let art=''
+for(let i=-6;i<=6;i++)for(let j=-6;j<=6;j++){
+ const x=(i-j)*42,y=(i+j)*23
+ if(x*x/101000+y*y/54000<1)art+=`<path d="M${x-40} ${y}l40 -22 40 22 -40 22Z" stroke="#43868e" stroke-opacity=".21" fill="none"/>`
+}
+for(const [x,y] of [[-248,-74],[248,-74],[-244,84],[244,84],[-115,-160],[115,-160],[-110,170],[110,170]]){
+ const mid=x-Math.sign(x)*Math.abs(y)*.92
+ const d=`M0 0L${mid} ${y/2}L${x} ${y}`
+ art+=`<path d="${d}" stroke="#248d92" fill="none" stroke-width="2"/><path class="pulse" d="${d}" stroke="#77ffdf" fill="none" stroke-width="3" stroke-dasharray="20 130"/><g transform="translate(${x} ${y-16}) scale(.49)"><use href="#chip" y="12"/><use href="#chip"/><path d="M-57 0 0-31 57 0 0 31Z" fill="#42ffca" filter="url(#shine)" opacity=".6"/><path d="M-46 0 0-25 46 0 0 25Z" fill="#298a85" stroke="#76ffdc" stroke-width="3"/></g>`
+}
+wires.innerHTML=art
+let busy=false
+const btn=document.querySelector('#switcher')
+function draw(){
+ document.querySelector('#seats').innerHTML=Array.from({length:60},(_,i)=>`<i class="${i===37?'focus ':''}${(i===37?!busy:(i*7)%10<6)?'on':''}"></i>`).join('')
+ document.querySelector('#status').innerHTML=`<em>绿色 · 参与计算 ${busy?36:37} 台</em>　灰色 · 未参与 ${busy?24:23} 台<br>白框 38 号机 · ${busy?'已退出计算，实例待复核':'空闲，参与计算'}`
+ btn.textContent=busy?'重置演示 ↺':'模拟 38 号机上机 →'
+}
+btn.onclick=()=>{busy=!busy;draw()};draw()
+const fields=[...document.querySelectorAll('.inputs input')]
+const presets=[...document.querySelectorAll('[data-case]')]
+const out=document.querySelector('#totals')
+const money=x=>x.toLocaleString('zh-CN',{style:'currency',currency:'CNY'})
+function recalc(){
+ const [n,h,u,p,g,t,v,e]=fields.map(f=>f.valueAsNumber)
+ presets.forEach(b=>b.setAttribute('aria-pressed',b.dataset.case===[u,p].join(',')))
+ if(fields.some(f=>!f.validity.valid)){out.textContent='请补全参数，并检查数量、时长和百分比范围。';return}
+ const hours=n*h*30*u/100, grouped=Math.min(hours/g,Math.floor(n/g)*h*30)
+ const cost=x=>2500+20000/36+x*(.18*1.15*e+.15)
+ const a=hours*p*.85-cost(hours), gross=grouped*t*3600*v/1e6
+ const b=gross*.85-cost(grouped*g)
+ const result=x=>`<output class="${x<0?'loss':''}">${money(x)}</output>`
+ out.innerHTML=`<small>GPU 小时出租 · 月结余</small>${result(a)}<p>${+hours.toFixed(2)} GPU 小时 · 成本 ${money(cost(hours))}</p><hr><small>Token 销售 · 理想组机月结余</small>${result(b)}<p>${n<g?'台数不足，无法组成完整实例':'实例小时上限 '+ +grouped.toFixed(2)}<br>毛收入 ${money(gross)} · 成本 ${money(cost(grouped*g))}</p>`
+}
+presets.forEach(b=>b.onclick=()=>{const [u,p]=b.dataset.case.split(',');fields[2].value=u;fields[3].value=p;recalc()})
+fields.forEach(f=>f.oninput=recalc)
+recalc()</script></html>

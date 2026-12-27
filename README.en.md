@@ -4,7 +4,7 @@
 
 What happens to an in-flight inference request when a customer takes seat 38? IdleCafe Grid studies how diskless Windows 10/11 gaming cafés can return GPUs to customers promptly while handling interrupted inference explicitly.
 
-**Design and experiment preparation only.** The repository provides a plan, test protocols and an offline capacity estimator. There is no production worker, public API, or verified performance claim.
+**Offline prototypes only. See the [scheduler](scheduler.py), [scenario calculator](economics.py) and [site](site/index.html).** The repository provides a plan, test protocols and an offline capacity estimator. There is no production worker, public API, or verified performance claim.
 
 ## Research scope
 

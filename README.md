@@ -4,7 +4,7 @@
 
 [English](README.en.md) · [项目计划书](docs/plan.md) · [研发路线](https://github.com/xinghemumu-glitch/idlecafe-grid/milestones) · [参与讨论](https://github.com/xinghemumu-glitch/idlecafe-grid/discussions) · [提交建议](https://github.com/xinghemumu-glitch/idlecafe-grid/issues/new/choose)
 
-> **当前阶段：公开设计与实验准备。** 仓库包含项目计划、架构、实验协议和离线容量估算工具。尚无可安装的计算客户端、线上 API 或经过验证的门店性能数据。
+> **当前阶段：离线原型验证。** 仓库包含项目计划、架构、实验协议和离线容量估算工具。尚无可安装的计算客户端、线上 API 或经过验证的门店性能数据。
 
 一个顾客在凌晨两点坐到 38 号机，后台的推理任务会发生什么？我们希望这台机器立刻把资源还给顾客，正在运行的请求能明确地完成、重试或报告中断，其他座位仍然可以正常使用。
 
@@ -42,6 +42,12 @@ flowchart TB
 - **先测一家店。** 面向 50～100 台混合显卡、16 GiB 系统内存、千兆到桌面和万兆骨干。跨店只分配完整请求，先验证固定分组，再研究动态替换。
 - **让结果可核对。** 明确区分文件大小、实际显存、冷启动、首个 Token 延迟、有效吞吐和恢复时间。原始权重与不同量化版本分别报告。
 - **不承诺无感或收益。** 未通过游戏兼容、安全和授权检查前，不用于营业环境或真实客户数据。
+
+## 原型与招商展示
+
+[首轮技术及收益复核](docs/review.md) · [调度模拟器](scheduler.py) · [收益测算](economics.py) · [官网源码](site/index.html)
+
+下载仓库后用浏览器打开 `site/index.html`，可切换三种收益假设。运行 `python scheduler.py` 回放 38 号机退让，`python economics.py --json` 查看两种计费口径。均为离线模拟，不会启动 GPU 服务。
 
 ## 五分钟做一次纸面估算
 
