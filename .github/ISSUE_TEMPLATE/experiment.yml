@@ -1,0 +1,36 @@
+name: 实验与负面结果 · Experiment
+description: 记录可复现实验，失败和无法判断也欢迎。
+title: "[实验] "
+labels: ["benchmark"]
+body:
+  - type: dropdown
+    id: environment
+    attributes:
+      label: 环境 / Environment
+      options:
+        - 离线估算或模拟
+        - 隔离实验室
+        - 授权的门店隔离环境
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: 假设、配置和复现步骤 / Method
+      description: 标注协议编号、模型提交、精度、GPU、网络、对照和样本量。不要附原始日志。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 结果与限制 / Findings
+      description: 提供单位、延迟、失败次数、恢复情况和无法判断的部分。
+    validations:
+      required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: 数据边界 / Privacy
+      options:
+        - label: 我有权分享这些材料，已移除个人、门店、凭证和其他敏感信息。
+          required: true

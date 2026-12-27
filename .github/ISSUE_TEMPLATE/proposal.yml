@@ -1,0 +1,28 @@
+name: 设计提案 · Proposal
+description: 提议一个可验证的改进，欢迎提出不同意见。
+title: "[RFC] "
+labels: ["rfc"]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: 哪个场景遇到了什么问题？ / Problem
+      description: 可写门店操作、顾客体验或技术约束。请勿提供可识别个人或门店的信息。
+    validations:
+      required: true
+  - type: textarea
+    id: design
+    attributes:
+      label: 你建议怎么做？ / Proposal
+      description: 可附替代方案与取舍。
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 如何验证或推翻这个想法？ / Validation
+      description: 写明对照、失败条件、可能的顾客影响及如何恢复。
+  - type: textarea
+    id: participation
+    attributes:
+      label: 需要哪些帮助？ / Help wanted

@@ -1,0 +1,19 @@
+name: 问题报告 · Bug
+description: 报告估算工具、文档或兼容性问题。漏洞请走私密渠道。
+title: "[问题] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: issue
+    attributes:
+      label: 实际与预期 / Actual and expected behavior
+      description: 涉及文档时请附章节或链接。
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 环境与最小复现步骤 / Steps to reproduce
+      description: 提供版本、命令和匿名配置。请勿粘贴原始日志、顾客资料或凭证。
+    validations:
+      required: true
